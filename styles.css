@@ -1,0 +1,651 @@
+/* =============================================================================
+   ESTADÍSTICAS DE PÁDEL — Estilos globales
+   ============================================================================= */
+
+/* Todos los elementos: elimina márgenes y rellenos por defecto
+   y usa box-sizing consistente. */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* <body> — fondo blanco y tipografía base de la app */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+/* <div class="app"> — contenedor principal que centra y limita el ancho de la app */
+.app {
+  padding: 0.75rem;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+
+/* =============================================================================
+   PANTALLAS (navegación entre vistas)
+   ============================================================================= */
+
+/* <div class="screen"> — oculta por defecto todas las pantallas de la app
+   (configuración, partido y resultados) */
+.screen {
+  display: none;
+}
+
+/* <div class="screen active"> — muestra únicamente la pantalla activa en cada momento */
+.screen.active {
+  display: block;
+}
+
+/* <h1> — título principal de cada pantalla */
+h1 {
+  font-size: 20px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 0.25rem;
+}
+
+/* <p class="subtitle"> — subtítulo descriptivo debajo del h1 en la pantalla de configuración */
+.subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 1.25rem;
+}
+
+
+/* =============================================================================
+   PANTALLA DE CONFIGURACIÓN — Formulario de jugadores
+   ============================================================================= */
+
+/* <div class="setup-grid"> — rejilla de dos columnas que contiene
+   las tarjetas de Equipo A y Equipo B */
+.setup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* <div class="team-setup"> — tarjeta gris con los inputs de nombre
+   de cada equipo */
+.team-setup {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 0.875rem;
+}
+
+/* <div class="team-label"> — etiqueta "EQUIPO A / EQUIPO B"
+   en mayúsculas sobre los inputs */
+.team-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+/* <div class="team-label a"> — color azul para la etiqueta del Equipo A */
+.team-label.a { color: #185FA5; }
+
+/* <div class="team-label b"> — color verde para la etiqueta del Equipo B */
+.team-label.b { color: #3B6D11; }
+
+/* <div class="input-wrap"> — envuelve cada input + mensaje de error
+   para poder posicionarlos juntos */
+.input-wrap {
+  position: relative;
+  margin-bottom: 6px;
+}
+
+/* Elimina el margen inferior del último input-wrap dentro de cada tarjeta */
+.input-wrap:last-child {
+  margin-bottom: 0;
+}
+
+/* <input type="text"> — campos de texto para introducir los nombres
+   de los jugadores (ids: p1, p2, p3, p4) */
+input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 0.5px solid #d0d0d0;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+  color: #1a1a1a;
+  outline: none;
+}
+
+/* <input type="text">:focus — resalta el borde al hacer clic en el campo */
+input[type="text"]:focus {
+  border-color: #999;
+}
+
+/* <input type="text" class="error"> — estado de error: borde rojo y fondo rosado
+   cuando el campo queda vacío al intentar iniciar el partido */
+input[type="text"].error {
+  border-color: #E24B4A;
+  background: #FCEBEB;
+}
+
+/* <div class="field-error"> — mensaje de error "Nombre obligatorio"
+   debajo de cada input (ids: err-p1, err-p2, err-p3, err-p4) */
+.field-error {
+  font-size: 11px;
+  color: #A32D2D;
+  margin-top: 3px;
+  display: none;
+}
+
+/* <div class="field-error visible"> — hace visible el mensaje de error */
+.field-error.visible {
+  display: block;
+}
+
+
+/* =============================================================================
+   PANTALLA DE CONFIGURACIÓN — Selector de formato
+   ============================================================================= */
+
+/* <div class="format-label"> — etiqueta "FORMATO DEL PARTIDO"
+   sobre las tarjetas de selección */
+.format-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+/* <div class="format-picker"> — rejilla de dos columnas para las opciones
+   "Al mejor de 3 sets" y "Al mejor de 5 sets" */
+.format-picker {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+/* <div class="format-option"> — tarjeta clickable para cada formato de partido
+   (ids: fmt-3, fmt-5) */
+.format-option {
+  border: 0.5px solid #d0d0d0;
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 0.1s;
+}
+
+/* <div class="format-option">:hover — resalta el borde al pasar el cursor */
+.format-option:hover {
+  border-color: #999;
+}
+
+/* <div class="format-option selected"> — estado seleccionado: borde azul
+   y fondo azul claro */
+.format-option.selected {
+  border: 2px solid #378ADD;
+  background: #E6F1FB;
+}
+
+/* <div class="fo-title"> — título principal dentro de cada tarjeta de formato
+   (ej. "Al mejor de 3 sets") */
+.format-option .fo-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 3px;
+}
+
+/* <div class="fo-desc"> — descripción secundaria dentro de cada tarjeta de formato
+   (ej. "Gana quien consiga 2 sets") */
+.format-option .fo-desc {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Título en azul cuando la tarjeta de formato está seleccionada */
+.format-option.selected .fo-title {
+  color: #185FA5;
+}
+
+
+/* =============================================================================
+   BOTONES GENERALES
+   ============================================================================= */
+
+/* <button class="btn-main"> — botón principal de ancho completo.
+   Se usa en "Comenzar partido" (setup) y "Nuevo partido" (resultados). */
+.btn-main {
+  background: #fff;
+  border: 0.5px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 10px 24px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  cursor: pointer;
+  width: 100%;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* Fondo gris claro al pasar el cursor sobre btn-main */
+.btn-main:hover {
+  background: #f5f5f5;
+}
+
+
+/* =============================================================================
+   PANTALLA DE PARTIDO — Barra superior
+   ============================================================================= */
+
+/* <div class="match-topbar"> — fila superior de la pantalla de partido que
+   contiene el título, la insignia de formato y el botón "Finalizar" */
+.match-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+/* <span class="match-title"> — texto "Partido en curso" en la barra superior */
+.match-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+
+/* <span class="match-format-badge" id="format-badge"> — pastilla azul que
+   muestra el formato del partido en curso (ej. "Mejor de 3") */
+.match-format-badge {
+  font-size: 11px;
+  font-weight: 500;
+  background: #E6F1FB;
+  color: #185FA5;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+/* <button class="btn-end"> — botón secundario "Finalizar" en la barra superior
+   del partido */
+.btn-end {
+  background: transparent;
+  border: 0.5px solid #d0d0d0;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+}
+
+/* Color más oscuro al pasar el cursor sobre btn-end */
+.btn-end:hover {
+  color: #1a1a1a;
+  border-color: #999;
+}
+
+
+/* =============================================================================
+   PANTALLA DE PARTIDO — Marcador
+   ============================================================================= */
+
+/* <div class="scoreboard"> — contenedor gris del marcador oficial del partido
+   con sets, juegos y punto actual */
+.scoreboard {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+/* <div class="sb-header" id="sb-header"> — fila de cabeceras del marcador
+   (S1, S2… y "Punto"). El grid se ajusta dinámicamente según el nº de sets. */
+.sb-header {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+/* <div class="sb-row" id="sb-row-a / sb-row-b"> — fila de datos de cada equipo
+   en el marcador (nombre, juegos por set y punto actual) */
+.sb-row {
+  display: grid;
+  gap: 4px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+/* <div class="sb-col-label"> — etiquetas S1, S2… y "Punto" en la cabecera
+   del marcador */
+.sb-col-label {
+  font-size: 11px;
+  color: #666;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* <div class="sb-team" id="sb-name-a / sb-name-b"> — nombre del equipo
+   en el marcador (truncado si es demasiado largo) */
+.sb-team {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* <div class="sb-set"> — celda con el número de juegos de un set en el marcador.
+   Gris por defecto cuando el set todavía no ha empezado. */
+.sb-set {
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  color: #999;
+}
+
+/* <div class="sb-set won"> — set ya finalizado: número en color oscuro */
+.sb-set.won    { color: #1a1a1a; }
+
+/* <div class="sb-set current"> — set en curso: número en color oscuro */
+.sb-set.current { color: #1a1a1a; }
+
+/* <div class="sb-pts"> — celda con el punto actual del juego en curso
+   (ids: sb-pts-a, sb-pts-b) */
+.sb-pts {
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+  border-radius: 6px;
+  padding: 4px 2px;
+}
+
+/* Fondo azul claro para el punto del Equipo A (0, 15, 30, 40) */
+.sb-pts.a     { background: #E6F1FB; color: #185FA5; }
+
+/* Fondo verde claro para el punto del Equipo B (0, 15, 30, 40) */
+.sb-pts.b     { background: #EAF3DE; color: #3B6D11; }
+
+/* Fondo naranja para la situación de Deuce (40-40) */
+.sb-pts.deuce { background: #FAEEDA; color: #854F0B; font-size: 12px; }
+
+/* Fondo azul con texto "Ventaja" cuando el Equipo A tiene la ventaja */
+.sb-pts.adv-a { background: #E6F1FB; color: #185FA5; font-size: 12px; }
+
+/* Fondo verde con texto "Ventaja" cuando el Equipo B tiene la ventaja */
+.sb-pts.adv-b { background: #EAF3DE; color: #3B6D11; font-size: 12px; }
+
+
+/* =============================================================================
+   PANTALLA DE PARTIDO — Botones de punto
+   ============================================================================= */
+
+/* <div class="point-btns"> — contenedor en dos columnas de los botones
+   "+ Punto Eq. A" y "+ Punto Eq. B" */
+.point-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Estilos base comunes a los dos botones de punto.
+   Reducidos intencionalmente: se pulsarán menos que los de estadísticas. */
+.btn-point {
+  padding: 7px 6px;
+  border-radius: 8px;
+  border: 0.5px solid;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+}
+
+/* <button class="btn-point btn-pa"> — botón azul "+ Punto Eq. A" */
+.btn-pa {
+  background: #E6F1FB; border-color: #85B7EB; color: #0C447C;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.btn-pa:active { background: #B5D4F4; }
+
+/* <button class="btn-point btn-pb"> — botón verde "+ Punto Eq. B" */
+.btn-pb {
+  background: #EAF3DE; border-color: #97C459; color: #27500A;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.btn-pb:active { background: #C0DD97; }
+
+
+/* =============================================================================
+   PANTALLA DE PARTIDO — Grid de estadísticas por jugador
+   ============================================================================= */
+
+/* <div class="stats-section-title"> — etiqueta "ESTADÍSTICAS POR JUGADOR"
+   sobre el grid de tarjetas */
+.stats-section-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  color: #666;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* <div class="stats-grid" id="stats-grid"> — rejilla de 4 columnas que
+   contiene las tarjetas de estadísticas de los cuatro jugadores */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 0.75rem;
+}
+
+/* <div class="player-col"> — tarjeta blanca de estadísticas de un jugador.
+   Generada dinámicamente por renderStats() en app.js. */
+.player-col {
+  background: #fff;
+  border: 0.5px solid #e0e0e0;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* <div class="player-col a"> — borde superior azul para jugadores del Equipo A */
+.player-col.a { border-top: 3px solid #378ADD; }
+
+/* <div class="player-col b"> — borde superior verde para jugadores del Equipo B */
+.player-col.b { border-top: 3px solid #639922; }
+
+/* <div class="p-name"> — nombre del jugador en la cabecera de su tarjeta */
+.p-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: #1a1a1a;
+  padding: 6px 6px 4px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* <div class="stat-cell"> — celda individual de una estadística dentro
+   de la tarjeta del jugador (etiqueta + botones +/−).
+   Con más padding vertical para facilitar el uso en móvil. */
+.stat-cell {
+  padding: 6px 4px;
+  border-top: 0.5px solid #e0e0e0;
+  text-align: center;
+}
+
+/* <div class="stat-key"> — etiqueta con el nombre de la estadística
+   (ej. "Aciertos", "Error no forz.") */
+.stat-key {
+  font-size: 10px;
+  color: #666;
+  line-height: 1.2;
+  margin-bottom: 5px;
+}
+
+/* <div class="stat-controls"> — fila que agrupa el botón −, el número y el botón + */
+.stat-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* <button class="btn-sm"> — botón circular (−) para decrementar una estadística.
+   Tamaño grande (44px) para uso cómodo con el dedo en móvil. */
+.btn-sm {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0.5px solid #d0d0d0;
+  background: #f5f5f5;
+  color: #1a1a1a;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+  /* Evita que el toque en móvil active el zoom o selección de texto */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.btn-sm:active { opacity: 0.7; }
+
+/* <button class="btn-sm plus-a"> — botón circular (+) azul para
+   jugadores del Equipo A */
+.btn-sm.plus-a { background: #E6F1FB; border-color: #85B7EB; color: #185FA5; }
+.btn-sm.plus-a:active { background: #B5D4F4; }
+
+/* <button class="btn-sm plus-b"> — botón circular (+) verde para
+   jugadores del Equipo B */
+.btn-sm.plus-b { background: #EAF3DE; border-color: #97C459; color: #3B6D11; }
+.btn-sm.plus-b:active { background: #C0DD97; }
+
+/* <span class="stat-num"> — número que muestra el valor actual de
+   una estadística entre los botones + y − */
+.stat-num {
+  font-size: 17px;
+  font-weight: 500;
+  min-width: 24px;
+  text-align: center;
+  color: #1a1a1a;
+}
+
+
+/* =============================================================================
+   PANTALLA DE PARTIDO — Banner de aviso
+   ============================================================================= */
+
+/* <div class="announce" id="announce"> — banner temporal que aparece
+   al ganar un set (ej. "Set para Equipo A"). Oculto por defecto,
+   se muestra y oculta desde flash() en app.js. */
+.announce {
+  background: #f5f5f5;
+  border: 0.5px solid #d0d0d0;
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1a1a1a;
+  display: none;
+  margin-bottom: 0.75rem;
+}
+
+
+/* =============================================================================
+   PANTALLA DE RESULTADOS
+   ============================================================================= */
+
+/* <div class="result-hero"> — tarjeta gris destacada que muestra el ganador
+   y el marcador de sets al finalizar el partido */
+.result-hero {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* <div class="result-winner" id="res-winner"> — texto con el nombre
+   del equipo ganador */
+.result-winner {
+  font-size: 18px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+/* <div class="result-sets" id="res-sets"> — resumen de sets y juegos
+   debajo del ganador (ej. "Sets: 2 – 1 | Juegos: 6-3 / 4-6 / 7-5") */
+.result-sets {
+  font-size: 13px;
+  color: #666;
+}
+
+/* <table class="final-table" id="final-table"> — tabla comparativa de
+   estadísticas individuales de los cuatro jugadores al final del partido.
+   Fuente reducida para que quepan las 5 columnas en pantalla móvil. */
+.final-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 1rem;
+}
+
+/* <th> de final-table — cabeceras de la tabla: "Estadística" y nombre
+   de cada uno de los cuatro jugadores */
+.final-table th {
+  text-align: center;
+  padding: 6px 4px;
+  font-weight: 500;
+  color: #666;
+  border-bottom: 0.5px solid #e0e0e0;
+  /* Trunca nombres largos para no romper el layout */
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Primera columna de cabecera (nombre de la estadística): alineada a la izquierda */
+.final-table th:first-child {
+  text-align: left;
+  max-width: none;
+}
+
+/* <td> de final-table — celdas de datos de la tabla de resultados */
+.final-table td {
+  padding: 7px 4px;
+  border-bottom: 0.5px solid #e0e0e0;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+/* Primera columna de datos (nombre de la estadística): alineada a la izquierda */
+.final-table td:first-child {
+  text-align: left;
+  color: #666;
+}
+
+/* <td class="best"> — resalta en negrita el jugador con mejor valor
+   en cada estadística de la tabla de resultados */
+.final-table .best {
+  font-weight: 700;
+}

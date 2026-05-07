@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estadísticas de Pádel</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ── SETUP ── -->
+  <div class="screen active" id="scr-setup">
+    <h1>Estadísticas de Pádel</h1>
+    <p class="subtitle">Introduce los jugadores y elige el formato</p>
+
+    <div class="setup-grid">
+      <div class="team-setup">
+        <div class="team-label a">Equipo A</div>
+        <div class="input-wrap">
+          <input type="text" id="p1" placeholder="Jugador 1" oninput="clearError('p1')" />
+          <div class="field-error" id="err-p1">Nombre obligatorio</div>
+        </div>
+        <div class="input-wrap">
+          <input type="text" id="p2" placeholder="Jugador 2" oninput="clearError('p2')" />
+          <div class="field-error" id="err-p2">Nombre obligatorio</div>
+        </div>
+      </div>
+      <div class="team-setup">
+        <div class="team-label b">Equipo B</div>
+        <div class="input-wrap">
+          <input type="text" id="p3" placeholder="Jugador 3" oninput="clearError('p3')" />
+          <div class="field-error" id="err-p3">Nombre obligatorio</div>
+        </div>
+        <div class="input-wrap">
+          <input type="text" id="p4" placeholder="Jugador 4" oninput="clearError('p4')" />
+          <div class="field-error" id="err-p4">Nombre obligatorio</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="format-label">Formato del partido</div>
+    <div class="format-picker">
+      <div class="format-option selected" id="fmt-3" onclick="selectFormat(3)">
+        <div class="fo-title">Al mejor de 3 sets</div>
+        <div class="fo-desc">Gana quien consiga 2 sets</div>
+      </div>
+      <div class="format-option" id="fmt-5" onclick="selectFormat(5)">
+        <div class="fo-title">Al mejor de 5 sets</div>
+        <div class="fo-desc">Gana quien consiga 3 sets</div>
+      </div>
+    </div>
+
+    <button class="btn-main" onclick="startMatch()">Comenzar partido</button>
+  </div>
+
+  <!-- ── MATCH ── -->
+  <div class="screen" id="scr-match">
+    <div class="match-topbar">
+      <span class="match-title">Partido en curso</span>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span class="match-format-badge" id="format-badge"></span>
+        <button class="btn-end" onclick="endMatch()">Finalizar</button>
+      </div>
+    </div>
+
+    <div class="announce" id="announce"></div>
+
+    <div class="scoreboard">
+      <div class="sb-header" id="sb-header"></div>
+      <div class="sb-row"  id="sb-row-a"></div>
+      <div class="sb-row"  id="sb-row-b" style="margin-top:4px;"></div>
+    </div>
+
+    <div class="point-btns">
+      <button class="btn-point btn-pa" onclick="addPoint('a')">+ Punto Eq. A</button>
+      <button class="btn-point btn-pb" onclick="addPoint('b')">+ Punto Eq. B</button>
+    </div>
+
+    <div class="stats-section-title">Estadísticas por jugador</div>
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+
+  <!-- ── RESULT ── -->
+  <div class="screen" id="scr-result">
+    <h1 style="margin-bottom:1rem;">Resultado final</h1>
+    <div class="result-hero">
+      <div class="result-winner" id="res-winner"></div>
+      <div class="result-sets"   id="res-sets"></div>
+    </div>
+    <table class="final-table" id="final-table"></table>
+    <button class="btn-main" onclick="newMatch()">Nuevo partido</button>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
